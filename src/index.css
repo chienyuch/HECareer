@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --color-light-blue: #E3F2FD;
+  --color-hua-eng-blue: #0D47A1;
+  --color-accent-blue: #1976D2;
+  --color-charcoal: #37474F;
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-light-blue text-charcoal font-sans;
+  }
+}
+
+.glass-card {
+  @apply bg-white/90 backdrop-blur-md border-4 border-hua-eng-blue rounded-3xl shadow-[8px_8px_0px_0px_rgba(13,71,161,0.2)];
+}
+
+.neo-button {
+  @apply px-8 py-4 bg-hua-eng-blue text-white font-bold rounded-2xl border-4 border-charcoal shadow-[4px_4px_0px_0px_rgba(55,71,79,1)] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none active:translate-x-[4px] active:translate-y-[4px];
+}
+
+.neo-button-teal {
+  @apply px-8 py-4 bg-accent-blue text-white font-bold rounded-2xl border-4 border-charcoal shadow-[4px_4px_0px_0px_rgba(55,71,79,1)] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none active:translate-x-[4px] active:translate-y-[4px];
+}
