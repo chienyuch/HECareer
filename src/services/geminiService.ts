@@ -41,13 +41,16 @@ export async function generateCareerAdvice(mbtiType: string): Promise<CareerAdvi
   });
 
   try {
-    return JSON.parse(response.text || "{}") as CareerAdvice;
+    const text = response.text || "{}";
+    // Remove markdown code blocks if present
+    const cleanJson = text.replace(/```json|```/g, "").trim();
+    return JSON.parse(cleanJson) as CareerAdvice;
   } catch (e) {
     console.error("Failed to parse AI response", e);
     return {
-      suitableJobs: ["職涯顧問", "專案經理"],
-      suitableMajors: ["心理學", "企業管理"],
-      otherSuggestions: "建議多探索不同領域，找到最適合自己的熱情所在。"
+      suitableJobs: ["職涯顧問", "專案經理", "技術專家"],
+      suitableMajors: ["心理學", "企業管理", "資訊工程"],
+      otherSuggestions: "建議多探索不同領域，找到最適合自己的熱情所在。您的性格具有獨特的潛力！"
     };
   }
 }

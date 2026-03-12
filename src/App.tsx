@@ -64,8 +64,14 @@ export default function App() {
       setCareerAdvice(advice);
       setStep('result');
     } catch (error) {
-      console.error(error);
-      setStep('result'); // Still show result screen even if AI fails (fallback in service)
+      console.error("Career advice generation failed:", error);
+      // Fallback advice to prevent blank screen
+      setCareerAdvice({
+        suitableJobs: ["專業顧問", "管理人員", "研發工程師"],
+        suitableMajors: ["商務管理", "工程學科", "社會科學"],
+        otherSuggestions: "抱歉，AI 暫時無法生成詳細建議，但根據您的類型，您在專業領域中具有極佳的適應力。"
+      });
+      setStep('result');
     }
   };
 
